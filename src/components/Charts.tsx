@@ -45,7 +45,7 @@ export function LifeTimeline() {
           </li>
         ))}
       </ul>
-      <figcaption>橘點是第一名或金獎（團隊成果）。</figcaption>
+      <figcaption>橘點是第一名或金獎。AI 企業創新實戰營是個人賽，其他都是團隊成果。</figcaption>
     </figure>
   );
 }

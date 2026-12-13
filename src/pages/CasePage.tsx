@@ -104,7 +104,7 @@ export function CasePage({ project }: { project: Project }) {
             <div><dt>時間</dt><dd>{project.date}</dd></div>
             {scale && <div><dt>參賽規模</dt><dd>{scale}</dd></div>}
             {project.team && <div><dt>團隊</dt><dd>{project.team}</dd></div>}
-            <div><dt>{project.solo ? "狀態" : "團隊成果"}</dt><dd>{project.awards.map(a => <span className={"award" + (isStatusLabel(a) ? " award-status" : "")} key={a}>{a}</span>)}</dd></div>
+            <div><dt>{!project.solo ? "團隊成果" : project.category === "個人專案" ? "狀態" : "個人成果"}</dt><dd>{project.awards.map(a => <span className={"award" + (isStatusLabel(a) ? " award-status" : "")} key={a}>{a}</span>)}</dd></div>
           </dl>
           {project.metrics && (
             <dl className="case-metrics">

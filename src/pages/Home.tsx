@@ -1,5 +1,4 @@
-import type { CSSProperties } from "react";
-import { byId, experience, featuredWorks, flow, homeRecord, isStatusLabel, isTopAward, profile, stats, upcoming } from "../data";
+import { byId, competitionStats, experience, featuredWorks, highlights, homeRecord, isStatusLabel, isTopAward, profile, stats, upcoming } from "../data";
 import type { Project } from "../data";
 import { FactIcon, InternalLink } from "../components/Icons";
 
@@ -22,7 +21,7 @@ function Hero() {
           <dl>
             <div><dt><FactIcon kind="school" />就讀</dt><dd>北科經營管理系大四</dd></div>
             <div><dt><FactIcon kind="work" />工作</dt><dd>國大會計師事務所工讀與實習</dd></div>
-            <div><dt><FactIcon kind="aim" />方向</dt><dd>商業分析、產品、行銷、AI 科技</dd></div>
+            <div><dt><FactIcon kind="aim" />方向</dt><dd>商業分析、AI 應用</dd></div>
             <div><dt><FactIcon kind="law" />學程</dt><dd>科技法律學程（修習中）</dd></div>
           </dl>
         </aside>
@@ -31,36 +30,33 @@ function Hero() {
   );
 }
 
-/** The results, straight after the opening; every award is a team result. */
+/** The five highlights, straight after the opening; every other award is one click away on /work. */
 function AwardBand() {
   return (
     <section className="award-band" aria-labelledby="awards-title">
       <div className="wrap">
         <header>
-          <h2 id="awards-title">競賽成果</h2>
+          <h2 id="awards-title">重點獎項</h2>
           <ul>{stats.map(s => <li key={s.label}><strong>{s.value}</strong> {s.label}</li>)}</ul>
+          <a className="band-all" href="/work#record">看全部 {competitionStats.awards} 項獎</a>
         </header>
-        <ol className="band-timeline" style={{ "--n": flow.length } as CSSProperties}>
-          {[...flow].reverse().map(f => {
-            const p = f.id ? byId(f.id) : undefined;
-            const awards = p?.awards ?? f.awards ?? [];
-            const body = (
-              <>
-                <time>{p?.date ?? f.date}</time>
-                <span className="band-event">{f.short}</span>
-                {awards.map(a => <strong key={a}>{a}</strong>)}
-                <small>{p?.title ?? f.title}</small>
-              </>
-            );
+        <ol className="band-highlights">
+          {highlights.map(h => {
+            const p = byId(h.id);
             return (
-              <li key={f.short} className={awards.some(isTopAward) ? "is-first" : undefined}>
-                {p ? <a href={"/projects/" + p.id}>{body}</a> : <div className="band-item">{body}</div>}
+              <li key={h.id} className={isTopAward(h.result) ? "is-first" : undefined}>
+                <a href={"/projects/" + p.id}>
+                  <strong>{h.result}</strong>
+                  <span className="band-event">{h.event}</span>
+                  <small>{h.scale}</small>
+                  <span className="band-work">{p.title}<time>{p.date.slice(0, 7)}</time></span>
+                </a>
               </li>
             );
           })}
         </ol>
         {upcoming.length > 0 && (
-          <p className="band-upcoming"><strong>進行中</strong>{upcoming.map(u => u.short + "（" + u.stage + (u.date.includes("決賽") ? "・" + u.date.slice(5, 10).replace(".", "/") : "") + "）").join("、")}</p>
+          <p className="band-upcoming"><strong>進行中</strong>{upcoming.map(u => u.short + "（" + u.stage + "）").join("、")}</p>
         )}
       </div>
     </section>
@@ -95,7 +91,7 @@ function Work() {
       <header className="section-head">
         <p className="eyebrow">代表作</p>
         <h2 id="work-title">我實際做了什麼</h2>
-        <p>獎項都是團隊成果。</p>
+        <p>AI 企業創新實戰營是個人賽，其他獎項都是團隊成果。</p>
       </header>
       <div className="work-grid">{featuredWorks().map(p => <WorkCard key={p.id} project={p} />)}</div>
       <div className="work-all"><InternalLink href="/work">看全部作品</InternalLink></div>
@@ -103,8 +99,8 @@ function Work() {
   );
 }
 
-/** Every competition with its result and my part; first places stand out. */
-function RecordTable() {
+/** Every competition with its result and my part; first places stand out. Lives on /work. */
+export function RecordTable() {
   return (
     <section className="section wrap" id="record" aria-labelledby="record-title">
       <header className="section-head">
@@ -113,7 +109,7 @@ function RecordTable() {
       </header>
       <table className="record-table">
         <thead>
-          <tr><th scope="col">比賽與作品</th><th scope="col">類別與日期</th><th scope="col">團隊成果</th><th scope="col">我負責</th></tr>
+          <tr><th scope="col">比賽與作品</th><th scope="col">類別與日期</th><th scope="col">成果</th><th scope="col">我負責</th></tr>
         </thead>
         <tbody>
           {homeRecord.map(r => {
@@ -129,7 +125,7 @@ function RecordTable() {
                   </div>
                 </td>
                 <td><span className="tag">{p?.category ?? r.category}</span><span className="record-date">{r.date}</span></td>
-                <td><span className={"award" + (first ? " award-solid" : "")}>{r.result}</span>{r.scale && <span className="record-scale">{r.scale}</span>}</td>
+                <td><span className={"award" + (first ? " award-solid" : "")}>{r.result}</span>{r.solo && <span className="record-solo">個人賽</span>}{r.scale && <span className="record-scale">{r.scale}</span>}</td>
                 <td>{r.role}</td>
               </tr>
             );
@@ -140,12 +136,13 @@ function RecordTable() {
   );
 }
 
-function Experience() {
+/** The job, on its own: the heading talks about the firm, so nothing else sits under it. */
+function Job() {
   return (
-    <section className="section wrap" aria-labelledby="exp-title">
+    <section className="section wrap" aria-labelledby="job-title">
       <header className="section-head">
-        <p className="eyebrow">工作與研究</p>
-        <h2 id="exp-title">兩年的帳務實務，練出對數字的耐心</h2>
+        <p className="eyebrow">工作</p>
+        <h2 id="job-title">兩年的帳務實務，練出對數字的耐心</h2>
       </header>
       <div className="home-firm">
         <div>
@@ -156,17 +153,32 @@ function Experience() {
         </div>
         <p className="home-firm-stat"><strong>800+ 張</strong><span>每期（兩個月）三聯式發票</span></p>
       </div>
-      <div className="exp-grid exp-grid-two">
-        {experience.filter(e => e.onHome && e.title !== "國大會計師事務所").map(e => (
-          <article className="exp-card" key={e.title}>
+    </section>
+  );
+}
+
+/** Research and side projects, one line each and no photos, so they read as a list rather than more cards. */
+function Projects() {
+  const rows = experience.filter(e => e.onHome && e.title !== "國大會計師事務所");
+  return (
+    <section className="section wrap" aria-labelledby="projects-title">
+      <header className="section-head">
+        <p className="eyebrow">研究與專案</p>
+        <h2 id="projects-title">比賽之外，我還做過的事</h2>
+      </header>
+      <ul className="project-rows">
+        {rows.map(e => (
+          <li key={e.title}>
             <p className="exp-period">{e.period}</p>
-            <h3>{e.title}</h3>
-            <p className="exp-role">{e.role}</p>
-            <ul>{e.points.map(pt => <li key={pt}>{pt}</li>)}</ul>
-            {e.href && <InternalLink href={e.href}>看專題內容</InternalLink>}
-          </article>
+            <div>
+              <h3>{e.title}</h3>
+              <p className="exp-role">{e.role}</p>
+            </div>
+            <p className="project-point">{e.points[0]}</p>
+            {e.href ? <InternalLink href={e.href}>{"linkLabel" in e && e.linkLabel ? e.linkLabel : "看專題內容"}</InternalLink> : <span />}
+          </li>
         ))}
-      </div>
+      </ul>
       <InternalLink href="/about">看完整經歷與證照</InternalLink>
     </section>
   );
@@ -178,8 +190,8 @@ export function Home() {
       <Hero />
       <AwardBand />
       <Work />
-      <Experience />
-      <RecordTable />
+      <Job />
+      <Projects />
     </>
   );
 }

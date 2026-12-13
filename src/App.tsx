@@ -41,13 +41,19 @@ export default function App() {
     if (target) window.location.replace(target);
   }, [path]);
 
-  // The page renders after the browser has already tried to follow the #hash, so follow it once more.
+  // The page renders after the browser has already tried to follow the #hash, so follow it once more,
+  // and again once fonts and images have settled, since they push a target far down the page.
   useEffect(() => {
-    if (window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+    if (!window.location.hash) return;
+    const follow = () => document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+    follow();
+    document.fonts?.ready.then(follow);
+    if (document.readyState !== "complete") window.addEventListener("load", follow, { once: true });
+    return () => window.removeEventListener("load", follow);
   }, []);
 
   // Set during render, not in an effect, so a project page never shows the home title first.
-  const titles: Record<string, string> = { "/": "商業分析・消費者研究・AI 實作", "/about": "經歷", "/school": "學校與研究", "/resume": "履歷", "/work": "全部作品" };
+  const titles: Record<string, string> = { "/": "商業分析 × AI 應用", "/about": "經歷", "/school": "學校與研究", "/resume": "履歷", "/work": "全部作品" };
   document.title = "洪聖崴｜" + (project?.title ?? titles[path] ?? "找不到頁面");
 
   let page;

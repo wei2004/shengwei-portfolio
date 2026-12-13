@@ -1,6 +1,6 @@
 // All site text lives here. It follows content/網站公開版內容包.md — change both together.
 
-export type ProjectId = "job-agent" | "hotai" | "cockpit" | "tapable-line" | "tapable-buildmode" | "cardif" | "brand" | "sor";
+export type ProjectId = "job-agent" | "cathay" | "hotai" | "cockpit" | "tapable-line" | "tapable-buildmode" | "cardif" | "brand" | "sor";
 
 export interface Figure {
   src: string;
@@ -76,8 +76,8 @@ export const profile = {
   portrait: img("profile/portrait.jpg", 866, 1154, "洪聖崴的證件照", ""),
   focus: "商業分析・消費者研究・AI 實作",
   /** The small line above the name on the home page. The resume keeps `focus`. */
-  homeEyebrow: "商業分析・消費者研究・AI 實作",
-  statement: ["從帳務到產品，", "我負責把事情做對。"],
+  homeEyebrow: "商業分析 × AI 應用",
+  statement: ["把商業模型算清楚，", "再用 AI 做成能用的原型。"],
   /** The home page opening. Leaves out counts: the band right below it shows them. */
   homeIntro:
     "北科經營管理系大四。在會計師事務所累積帳務與資料核對經驗，也參與消費者研究、商業提案與 AI 競賽。在團隊裡，我負責檢查商業模型講不講得通、把產品實際測過，並在決賽回答評審提問。",
@@ -142,8 +142,7 @@ export const projects: Project[] = [
   {
     id: "job-agent",
     category: "個人專案",
-    featured: true,
-    pinned: true,
+    featured: false,
     title: "求職 Agent 工作台",
     tagline: "從找職缺到追蹤進度，都在同一個工作台完成。",
     kind: "個人專案・AI 工作流程・需求與驗收",
@@ -181,6 +180,47 @@ export const projects: Project[] = [
       img("agent/fit-evidence.jpg", 1120, 638, "應徵內容畫面：列出職缺要求對應的經歷，以及履歷沒有、需要本人確認的事項；內容為範例資料", "應徵內容：每項要求對回經歷，沒有的不寫"),
       img("agent/tracker.jpg", 1009, 316, "投遞追蹤畫面：一筆已投遞的職缺，顯示更新日期、狀態選單與「該追蹤了」提醒；內容為範例資料", "投遞追蹤：記錄狀態，久未更新會提醒追蹤"),
     ],
+  },
+  {
+    id: "cathay",
+    category: "商業競賽",
+    featured: true,
+    solo: true,
+    title: "紅字翻轉 90 天",
+    tagline: "看到健檢紅字的當下，陪你 90 天走到下一次回檢。",
+    kind: "AI 服務設計・商業模式・可操作原型",
+    event: "AI 企業創新實戰營 2026",
+    host: "國泰健康管理命題",
+    date: "2026.11.22",
+    awards: ["第一名"],
+    roleTags: ["問題定義", "商業模式", "原型與試驗", "提案撰寫"],
+    metrics: [{ value: "11/11", label: "擬真案例中該就醫的全部攔下" }, { value: "N=14", label: "當天付費意願問卷" }],
+    summary: "國泰健康管理的題目是：AI 健康夥伴「每日衡好 Buddy」怎麼有記憶點、怎麼賺錢。我一個人在一天內完成提案與可操作的 Demo：把 Buddy 從健康問答，改成從健檢紅字開始、陪到下一次回檢的 90 天服務，由企業、個人與異業夥伴三方付費。",
+    problem: "使用者看到健檢紅字，知道要改善，卻沒有人陪他走到下一次回檢；ChatGPT 也能回答健康問題，Buddy 少了非用它不可的理由，也沒有付費的時刻。",
+    approach: "把付費時機放在看到紅字的當下：在報告頁與預約頁加入 90 天方案入口，依紅字排 12 週任務，第 45 天由健管師檢查，第 90 天以回檢驗收。安全上採雙層架構：明確的就醫紅線先由規則攔下轉介，剩下的才交給生成式 AI。",
+    steps: [
+      { title: "看到紅字", detail: "報告頁出現 90 天方案入口，企業福利、個人加購都能啟動。" },
+      { title: "90 天陪跑", detail: "依紅字排 12 週任務，第 45 天健管師檢查進度。" },
+      { title: "回檢驗收", detail: "第 90 天回檢，對照紅字有沒有改善。" },
+    ],
+    contributions: [
+      "個人賽，題目分析、提案與原型都由我完成。",
+      "拆解國泰的兩個挑戰（記憶點、賺錢），定出「看到紅字當下付費、回檢驗收」的方案與三方付費模式，並試算營收與毛利（提案估算）。",
+      "與 AI 協作做出可操作的 Demo：報告頁加購入口、LINE 陪跑對話、安全紅線轉介，並上線讓評審用手機試玩。",
+      "設計三個試驗：用 20 份擬真健檢資料測規則、比較「只用 LLM」與雙層架構，並在活動當天找 14 人填付費意願問卷。",
+    ],
+    outcome: "在約 150 人參加、每個命題約 50 份提案中，獲國泰健康管理命題第一名（個人成果）。國泰評審肯定方案能用上國泰既有的客戶、健檢資料與專業團隊，也提醒樣本還小，不能推估擴大後的營收。",
+    scope: "提案中的營收、毛利與轉換率都是提案估算，人物與健檢數值是擬真資料；試驗一是在擬真資料上驗證規則，不是臨床驗證。問卷是活動當天的便利樣本（N=14）。參加人數與提案數是主辦估計。主辦同意公開提案與評審回饋。",
+    cover: img("cathay/cover.jpg", 1600, 900, "提案封面：紅字翻轉 90 天，讓下一份健檢報告少一個紅字", "提案封面"),
+    gallery: [
+      img("cathay/summary.jpg", 1600, 900, "提案摘要頁：ChatGPT 讓你知道怎麼做，Buddy 陪你 90 天真的做到；三方付費與關鍵發現", "摘要：三方付費，看到紅字的當下啟動（金額為提案估算）"),
+      img("cathay/problem.jpg", 1600, 900, "現況分析頁：紅字出現後，沒有人陪你走到下一次回檢", "問題：知道怎麼做，跟真的做到是兩回事"),
+      img("cathay/flow.jpg", 1600, 900, "技術方案頁：從預約健檢、報告紅字、加購入口、12 週任務到回檢的循環", "流程：一條循環、三筆收入"),
+      img("cathay/prototype.jpg", 1600, 900, "成品畫面頁：報告頁加購入口、LINE 陪跑對話、安全紅線轉介三張 Demo 截圖", "我做的原型：報告頁入口、陪跑對話、安全紅線"),
+      img("cathay/trials.jpg", 1600, 900, "試驗頁：雙層架構 11/11 攔下該就醫案例、只用 LLM 0/11，以及付費意願問卷結果", "試驗：雙層架構 11/11，只用 LLM 0/11（擬真資料）"),
+    ],
+    links: [{ label: "在新分頁開啟 Demo", url: "https://buddy-c21-demo.vercel.app" }],
+    files: [{ label: "看完整提案", url: "/files/cathay-proposal.pdf" }],
   },
   {
     id: "hotai",
@@ -491,9 +531,13 @@ export const featuredWorks = (limit = 6) => allWorks.filter(p => p.featured).sli
 
 
 /** An award row. `id` and `href` are left out when the award has no case page yet; then `category` is required. */
-export interface RecordRow { id?: ProjectId; category?: Category; date: string; event: string; host?: string; work: string; result: string; scale?: string; role: string; href?: string; cover?: Figure }
+export interface RecordRow { id?: ProjectId; category?: Category; date: string; event: string; host?: string; work: string; result: string; scale?: string; role: string; href?: string; cover?: Figure; /** An individual entry, not a team one. */ solo?: boolean }
 
-const hsinchu: RecordRow = { category: "商業競賽", date: "2026.11.20", event: "青春靚點子全國學生創業挑戰賽", host: "新竹縣政府 × 數位時代", work: "TapAble", result: "第三名", role: "" };
+const hsinchu: RecordRow = { category: "商業競賽", date: "2026.11.20", event: "青春靚點子全國學生創業挑戰賽", host: "新竹縣政府 × 數位時代", work: "TapAble", result: "季軍", role: "簡報製作、評審 QA" };
+const cathay: RecordRow = { id: "cathay", date: "2026.11.22", event: "AI 企業創新實戰營 2026", host: "國泰健康管理命題", work: "紅字翻轉 90 天", result: "第一名", scale: "約 150 人・每個命題約 50 份提案", role: "個人賽：問題定義、商業模式、Demo 與試驗、提案撰寫", href: "/projects/cathay", solo: true };
+const nice: RecordRow = { category: "商業競賽", date: "2026.11.27", event: "嘉大業大 耐斯品牌創意行銷競賽", host: "國立嘉義大學管理學院 × 耐斯企業", work: "耐斯洗髮粉：經典煥新", result: "特優", role: "製作影片、提案與簡報意見統整修改、評審 QA" };
+const convenience: RecordRow = { category: "商業競賽", date: "2026.11.27", event: "全國智慧商務創新創業競賽", host: "德明財經科技大學流通管理系", work: "共融友善未來便利商店設計", result: "第一名", role: "提案優化" };
+const nasa: RecordRow = { category: "AI 黑客松", date: "2026.11.15", event: "NASA Space Apps Challenge 2026", host: "臺中城市賽", work: "Still Answering", result: "金獎", role: "提案優化、Demo 修改、影片修改" };
 
 /** The resume list: one row per event. The home page uses `homeRecord`. */
 export const competitionRecord: RecordRow[] = [
@@ -508,7 +552,12 @@ export const competitionRecord: RecordRow[] = [
 
 /** The home page record table, the full list of awards: one row per award, so an event with two works takes two rows. */
 export const homeRecord: RecordRow[] = [
+  nice,
+  convenience,
+  cathay,
   { id: "hotai", date: "2026.11.21", event: "和泰 AI 黑客松", host: "和泰集團・yoxi 命題", work: "yoxi 陪出門", result: "季軍", scale: "554 件提案・決賽 15 組", role: "原型迭代、Demo、決賽簡報", href: "/projects/hotai" },
+  hsinchu,
+  nasa,
   { id: "cockpit", date: "2026.10.20", event: "AI 座艙感知與視覺化 Hackathon", host: "資策會數轉院 × 友達智慧移動 × 4SA 聯盟", work: "共創世界窗", result: "創意組金獎", role: "離線 Demo 製作、簡報支援、評審 QA", href: "/projects/cockpit" },
   { id: "cockpit", date: "2026.10.20", event: "AI 座艙感知與視覺化 Hackathon", host: "資策會數轉院 × 友達智慧移動 × 4SA 聯盟", work: "警示找眼睛", result: "實作組潛力新星獎", role: "Demo 實測與修改、修改決賽簡報、拍攝作品影片、評審 QA", href: "/projects/cockpit#companion", cover: byId("cockpit").companion!.gallery[0] },
   { id: "tapable-line", date: "2026.10.16", event: "LINE AI 創新創業競賽", work: "TapAble", result: "第三名", role: "簡報優化、影片拍攝、評審 QA", href: "/projects/tapable-line" },
@@ -520,27 +569,44 @@ export const homeRecord: RecordRow[] = [
 const accountingStart = Date.UTC(2024, 6);
 const accountingYears = Math.floor((Date.now() - accountingStart) / (365.25 * 24 * 60 * 60 * 1000));
 
-/** Awards left out of the home table until there is a photo; they still count. */
-const awardsWithoutPhoto: RecordRow[] = [hsinchu];
-const allAwards = [...homeRecord, ...awardsWithoutPhoto];
+const allAwards = homeRecord;
 
-/** Counted from every award, so awards without a case page or photo count too. */
+/** Counted from every award in the home table. */
 export const competitionStats = {
   competitions: new Set(allAwards.map(r => r.event)).size,
   awards: allAwards.length,
+  soloAwards: allAwards.filter(r => r.solo).length,
   firstPlaces: allAwards.filter(r => isTopAward(r.result)).length,
 };
 
+const teamAwards = competitionStats.awards - competitionStats.soloAwards;
+
 export const stats = [
   { value: String(competitionStats.competitions), label: "場商業與 AI 競賽" },
-  { value: String(competitionStats.awards), label: "項團隊獎" },
-  { value: String(competitionStats.firstPlaces), label: "個第一名（團隊）" },
+  { value: String(competitionStats.awards), label: competitionStats.soloAwards ? `項獎（團隊 ${teamAwards}、個人 ${competitionStats.soloAwards}）` : "項團隊獎" },
+  { value: String(competitionStats.firstPlaces), label: "個第一名" },
 ];
 
-/** The award band, newest first. An entry without `id` has no case page and carries its own award. */
+/** A band entry from a record row; a row with a case page links to it. */
+const bandEntry = (short: string, r: RecordRow) => ({ id: r.id, short, date: r.date, title: r.work, awards: [r.solo ? r.result + "（個人）" : r.result] });
+
+/** The home page highlights: the five awards that matter most, in the owner's order. The rest are on /work. */
+export const highlights: { id: ProjectId; result: string; event: string; scale: string }[] = [
+  { id: "cathay", result: "第一名（個人）", event: "國泰 AI 企業創新實戰營", scale: "約 150 人・每個命題約 50 份提案" },
+  { id: "hotai", result: "季軍", event: "和泰 AI 黑客松", scale: "554 件提案・決賽 15 組" },
+  { id: "brand", result: "第一名", event: "AI 賦能品牌煉金術競賽", scale: "13 校 70 組・決賽 12 組" },
+  { id: "cockpit", result: "創意組金獎", event: "AI 座艙 Hackathon", scale: "同場另得實作組潛力新星獎" },
+  { id: "cardif", result: "銀獎", event: "法國巴黎人壽黑客松", scale: "全台 50 校、450+ 位學生・決賽 8 組" },
+];
+
+/** The award band, newest first. An entry without `id` has no case page; `awards` here wins over the case page's. */
 export const flow: { id?: ProjectId; short: string; date?: string; title?: string; awards?: string[] }[] = [
+  bandEntry("耐斯品牌創意行銷", nice),
+  bandEntry("全國智慧商務創新創業", convenience),
+  bandEntry("AI 企業創新實戰營", cathay),
   { id: "hotai", short: "和泰 AI 黑客松" },
-  { short: "青春靚點子創業挑戰賽", date: hsinchu.date, title: hsinchu.work, awards: [hsinchu.result] },
+  bandEntry("青春靚點子創業挑戰賽", hsinchu),
+  bandEntry("NASA Space Apps", nasa),
   { id: "cockpit", short: "AI 座艙 Hackathon" },
   { id: "tapable-line", short: "LINE AI" },
   { id: "tapable-buildmode", short: "BUILDMODE" },
@@ -550,8 +616,9 @@ export const flow: { id?: ProjectId; short: string; date?: string; title?: strin
 
 /** Competitions registered but not finished. Fill in only what the owner has confirmed can be public. */
 export const upcoming: { name: string; short: string; host: string; stage: string; date: string }[] = [
-  { name: "AI 企業創新實戰營 2026", short: "AI 企業創新實戰營", host: "國泰健康管理命題", stage: "國泰健康管理命題・已交提案", date: "結果待公告" },
-  { name: "第四屆法國巴黎人壽校園黑客松", short: "法巴校園黑客松第四屆", host: "法國巴黎人壽", stage: "參賽中・擔任組長", date: "結果待公告" },
+  { name: "ASUS UGen AI League", short: "ASUS UGen AI League", host: "ASUS", stage: "知更守護 RobinSave・實體決賽 12/19", date: "2026.12.19" },
+  { name: "2026 NextWave AI 法創黑客松", short: "NextWave AI 法創黑客松", host: "", stage: "決賽已比完・結果待公布", date: "結果待公告" },
+  { name: "法國皇家 AI for Pets", short: "法國皇家 AI for Pets", host: "", stage: "12/2 已投稿", date: "結果待公告" },
 ];
 
 export const experience = [
@@ -570,6 +637,7 @@ export const experience = [
     title: "求職 Agent 工作台",
     role: "個人專案",
     period: "2026.10 起",
+    onHome: true,
     points: [
       "規劃需求與流程，全程與 AI 協作完成整合、測試與迭代。",
       "已跑通真實職缺搜尋、適配評估、客製應徵內容與投遞追蹤；投遞由本人親自完成。",
@@ -631,14 +699,18 @@ export const timelineRows: { label: string; note: string; from?: string; to?: st
   { label: "國科會計畫", note: "2025.08–2026.07", from: "2025.8", to: "2026.7" },
   { label: "S-O-R 專題", note: "完成於 2026.06", from: "2025.9", to: "2026.6" },
   { label: "求職 Agent", note: "2026.10 起", from: "2026.10" },
-  { label: "競賽", note: "2026 七場", points: [
+  { label: "競賽", note: "2026 年 " + competitionStats.competitions + " 場", points: [
     { date: "2026.1.25", title: "保包巴士・銀獎" },
     { date: "2026.5.29", title: "消波檜・第一名", top: true },
     { date: "2026.9.4", title: "TapAble｜BUILDMODE・第二名" },
     { date: "2026.10.16", title: "TapAble｜LINE AI・第三名" },
     { date: "2026.10.20", title: "共創世界窗・創意組金獎", top: true },
-    { date: "2026.11.20", title: "TapAble｜青春靚點子・第三名" },
+    { date: "2026.11.15", title: "Still Answering｜NASA Space Apps・金獎", top: true },
+    { date: "2026.11.20", title: "TapAble｜青春靚點子・季軍" },
     { date: "2026.11.21", title: "yoxi 陪出門｜和泰 AI 黑客松・季軍" },
+    { date: "2026.11.22", title: "紅字翻轉 90 天｜AI 企業創新實戰營・第一名（個人）", top: true },
+    { date: "2026.11.27", title: "共融友善未來便利商店設計｜全國智慧商務創新創業競賽・第一名", top: true },
+    { date: "2026.11.27", title: "耐斯洗髮粉：經典煥新｜嘉大業大 耐斯品牌創意行銷競賽・特優" },
   ] },
 ];
 

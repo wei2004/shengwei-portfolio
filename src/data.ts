@@ -1,6 +1,6 @@
 // All site text lives here. It follows content/網站公開版內容包.md — change both together.
 
-export type ProjectId = "job-agent" | "cathay" | "hotai" | "cockpit" | "tapable-line" | "tapable-buildmode" | "cardif" | "brand" | "sor";
+export type ProjectId = "job-agent" | "cathay" | "nice" | "hotai" | "cockpit" | "tapable-line" | "tapable-buildmode" | "cardif" | "brand" | "sor";
 
 export interface Figure {
   src: string;
@@ -179,6 +179,45 @@ export const projects: Project[] = [
       img("agent/today-list.jpg", 1152, 540, "今日清單的職缺卡片：顯示適配分數、適配原因，以及開啟職缺、複製應徵訊息、查看內容、我投了、略過等按鈕；內容為範例資料", "今日清單：看適配原因，投完再按「我投了」"),
       img("agent/fit-evidence.jpg", 1120, 638, "應徵內容畫面：列出職缺要求對應的經歷，以及履歷沒有、需要本人確認的事項；內容為範例資料", "應徵內容：每項要求對回經歷，沒有的不寫"),
       img("agent/tracker.jpg", 1009, 316, "投遞追蹤畫面：一筆已投遞的職缺，顯示更新日期、狀態選單與「該追蹤了」提醒；內容為範例資料", "投遞追蹤：記錄狀態，久未更新會提醒追蹤"),
+    ],
+  },
+  {
+    id: "nice",
+    category: "商業競賽",
+    featured: false,
+    title: "嘶～閣洗一擺",
+    tagline: "讓 1964 年的耐斯洗髮粉，成為年輕人沒帶洗髮精時的那一包。",
+    kind: "品牌煥新・行銷企劃・品牌影片",
+    event: "嘉大業大 耐斯品牌創意行銷競賽",
+    host: "國立嘉義大學管理學院 × 耐斯企業",
+    date: "2026.11.27",
+    team: "Tapable（5 人）",
+    awards: ["特優（第一名）"],
+    roleTags: ["影片製作", "提案與簡報修改", "評審 QA"],
+    metrics: [{ value: "90 秒", label: "決賽播放的品牌影片（我製作）" }, { value: "300 萬", label: "30 天預算規劃（提案估算）" }, { value: "12,000 → 750", label: "試用卡份數 → 官網首購筆數（提案估算）" }],
+    summary: "耐斯洗髮粉 1964 年就有了，年輕人對它的印象卻常停在阿嬤家。團隊保留原本的產品，替它找新的使用時機：運動後、住宿舍或旅行，手邊沒有洗髮精的時候。官方用法是一包分兩回搓洗，團隊用台語「閣洗一擺」（再洗一次）當口令，讓人一聽就記得怎麼用。",
+    problem: "在家洗頭，多數人已經有習慣的品牌，很難搶。年輕人聽過洗髮粉，卻想不到什麼時候用、不確定怎麼用，也不知道去哪裡買。",
+    approach: "團隊把洗頭分成在家（主場）和在外（客場），先搶在外的那一次。企劃先做 30 天小規模測試，從拿到試用卡、掃碼、分享到官網首購，每一步都能追蹤；第 7 天先檢查數據，達標才擴大投入。",
+    steps: [
+      { title: "撕取牆", detail: "設在校園體育館、宿舍盥洗區入口外，需要洗頭的人自己撕一張。" },
+      { title: "翻面卡", detail: "一張卡有兩包，一包自己用、一包給朋友；朋友掃碼後，雙方都有官網優惠。" },
+      { title: "#閣洗一擺 挑戰", detail: "把「再洗一次」延伸成「再試一次」的生活用語，讓大家在社群分享。" },
+    ],
+    contributions: [
+      "製作決賽播放的 90 秒品牌影片：用簡報插圖搭配 AI 生成的人物片段，完成剪接與字幕，改到第四版定稿。",
+      "優化提案內容，並統整大家的意見、修改提案與簡報。",
+      "在決賽回答評審提問。",
+    ],
+    outcome: "團隊獲方案 A「耐斯洗髮粉：經典煥新」組特優，頒獎看板標示 1st Place（團隊成果）。",
+    scope: "預算、發放、掃碼與首購數都是競賽階段的提案估算，沒有實際執行。品牌與商品圖屬於耐斯企業，這裡只用來說明競賽提案。",
+    embeds: [{ kind: "video", title: "嘶～閣洗一擺 90 秒品牌影片", url: "https://www.youtube-nocookie.com/embed/eZGe54Bxyyo" }],
+    cover: img("nice/award.jpg", 1108, 784, "Tapable 隊兩位成員拿著特優獎狀與獎金看板合照", "頒獎合照：特優"),
+    gallery: [
+      img("nice/entry.jpg", 1600, 900, "簡報頁：比較主場洗頭與客場洗頭，說明為什麼先從客場切入", "切入點：先搶在外洗頭的那一次"),
+      img("nice/mechanics.jpg", 1600, 900, "簡報頁：撕取牆快閃體驗、翻面卡分你一包、#閣洗一擺 挑戰三大行銷玩法", "三個玩法：看見、試用、分享"),
+      img("nice/funnel.jpg", 1165, 663, "簡報頁：12,000 份翻面卡、4,200 次 QR 啟動、約 750 筆官網首購的推估漏斗", "首購推估：啟動率 35%、首購率 18%（提案估算）"),
+      img("nice/scale-up.jpg", 1600, 901, "簡報頁：7 日內再用達 30%、官網首購達 750 筆，才擴大到全聯門市、旅宿與健身房", "擴大條件：兩個數字達標才加碼"),
+      img("nice/certificate.jpg", 1600, 1131, "2026 嘉大業大耐斯品牌創意行銷競賽特優獎狀，Tapable 隊", "特優獎狀"),
     ],
   },
   {
@@ -540,7 +579,7 @@ export interface RecordRow { id?: ProjectId; category?: Category; date: string; 
 
 const hsinchu: RecordRow = { category: "商業競賽", date: "2026.11.20", event: "青春靚點子全國學生創業挑戰賽", host: "新竹縣政府 × 數位時代", work: "TapAble", result: "季軍", role: "簡報製作、評審 QA" };
 const cathay: RecordRow = { id: "cathay", date: "2026.11.22", event: "AI 企業創新實戰營 2026", host: "國泰健康管理命題", work: "紅字翻轉 90 天", result: "第一名", scale: "約 150 人・每個命題約 50 份提案", role: "個人賽：問題定義、商業模式、Demo 與試驗、提案撰寫", href: "/projects/cathay", solo: true };
-const nice: RecordRow = { category: "商業競賽", date: "2026.11.27", event: "嘉大業大 耐斯品牌創意行銷競賽", host: "國立嘉義大學管理學院 × 耐斯企業", work: "耐斯洗髮粉：經典煥新", result: "特優", role: "製作影片、提案與簡報意見統整修改、評審 QA" };
+const nice: RecordRow = { id: "nice", date: "2026.11.27", event: "嘉大業大 耐斯品牌創意行銷競賽", host: "國立嘉義大學管理學院 × 耐斯企業", work: "嘶～閣洗一擺", result: "特優（第一名）", role: "影片製作、提案與簡報修改、評審 QA", href: "/projects/nice" };
 const convenience: RecordRow = { category: "商業競賽", date: "2026.11.27", event: "全國智慧商務創新創業競賽", host: "德明財經科技大學流通管理系", work: "共融友善未來便利商店設計", result: "第一名", role: "提案優化" };
 const nasa: RecordRow = { category: "AI 黑客松", date: "2026.11.15", event: "NASA Space Apps Challenge 2026", host: "臺中城市賽", work: "Still Answering", result: "金獎", role: "提案優化、Demo 修改、影片修改" };
 
@@ -572,7 +611,7 @@ export const resumeAwards: RecordRow[] = [
 /** The resume's other awards: name and result only. */
 export const resumeOtherAwards: RecordRow[] = homeRecord
   .filter(r => !resumeAwards.some(a => a.event === r.event))
-  .map(r => r === nasa ? { ...r, event: "NASA Space Apps 2026 臺中城市賽" } : r);
+  .map(r => r === nasa ? { ...r, event: "NASA Space Apps 2026 臺中城市賽" } : r === nice ? { ...r, result: "特優" } : r);
 
 const accountingStart = Date.UTC(2024, 6);
 const accountingYears = Math.floor((Date.now() - accountingStart) / (365.25 * 24 * 60 * 60 * 1000));
@@ -718,7 +757,7 @@ export const timelineRows: { label: string; note: string; from?: string; to?: st
     { date: "2026.11.21", title: "yoxi 陪出門｜和泰 AI 黑客松・季軍" },
     { date: "2026.11.22", title: "紅字翻轉 90 天｜AI 企業創新實戰營・第一名（個人）", top: true },
     { date: "2026.11.27", title: "共融友善未來便利商店設計｜全國智慧商務創新創業競賽・第一名", top: true },
-    { date: "2026.11.27", title: "耐斯洗髮粉：經典煥新｜嘉大業大 耐斯品牌創意行銷競賽・特優" },
+    { date: "2026.11.27", title: "嘶～閣洗一擺｜嘉大業大 耐斯品牌創意行銷競賽・特優（第一名）", top: true },
   ] },
 ];
 

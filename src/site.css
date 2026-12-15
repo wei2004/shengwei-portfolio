@@ -607,6 +607,10 @@ h1, h2, h3, .site-name, .award-band :is(a, .band-item) strong { font-family: "No
 .record-scale { display: block; color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
 .record-solo { display: inline-block; margin-left: 8px; color: var(--ink-2); font-size: 0.8rem; font-weight: 700; border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; }
 .sheet-scale { color: var(--muted); font-size: 8.5pt; margin-left: 6px; }
+.sheet-label { color: var(--muted); font-size: 9pt; }
+.sheet-others { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1px 12px; font-size: 9pt; }
+@media print { .sheet-others { grid-template-columns: 1fr 1fr !important; } }
+@media (max-width: 760px) { .sheet-others { grid-template-columns: 1fr; } }
 
 /* About: tools line inside each ability, and the research rows */
 .strength .ability-tools { flex: none; color: var(--muted); font-size: 0.9rem; }

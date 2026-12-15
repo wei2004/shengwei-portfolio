@@ -1,4 +1,4 @@
-import { certifications, competitionRecord, coreAbilities, courses, experience, profile, resumeCertifications, tools } from "../data";
+import { certifications, coreAbilities, courses, experience, profile, resumeAwards, resumeCertifications, resumeOtherAwards, tools } from "../data";
 
 /** One A4 page; the same markup prints to the downloadable PDF. */
 export function Resume() {
@@ -31,8 +31,8 @@ export function Resume() {
         </ul>
 
         <section>
-          <h2>競賽成果<small>皆為團隊獎</small></h2>
-          {competitionRecord.map(item => (
+          <h2>競賽成果<small>國泰為個人賽，其餘為團隊獎</small></h2>
+          {resumeAwards.map(item => (
             <div className="sheet-row" key={item.date}>
               <time>{item.date}</time>
               <div>
@@ -41,6 +41,12 @@ export function Resume() {
               </div>
             </div>
           ))}
+          <div className="sheet-row">
+            <span className="sheet-label">其他獎項</span>
+            <ul className="sheet-others">
+              {resumeOtherAwards.map(item => <li key={item.event}>{item.event}<span className="award">{item.result}</span></li>)}
+            </ul>
+          </div>
         </section>
 
         <section>

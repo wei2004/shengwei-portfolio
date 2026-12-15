@@ -467,7 +467,9 @@ h1, h2, h3, .site-name, .award-band :is(a, .band-item) strong { font-family: "No
 .case-hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: start; }
 .case-hero h1 { font-size: clamp(2.2rem, 4.4vw, 3rem); }
 .stepper { margin-top: 20px; }
-.case-hero-grid .shot img { width: 100%; max-height: 430px; object-fit: cover; border: 0; border-radius: var(--radius); background: none; }
+/* Every case page opens with the same size picture; photos fill it, slides and screens are shown whole. */
+.case-hero-grid .shot img { width: 100%; aspect-ratio: 607 / 430; object-fit: cover; border: 0; border-radius: var(--radius); background: var(--tint); }
+.case-hero-grid .shot-slide img { object-fit: contain; }
 .case-body { max-width: none; padding-bottom: 24px; }
 .case-summary { max-width: 38em; font-size: 1.25rem; margin: 40px 0 36px; color: var(--ink); }
 .case-section { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: 48px; margin: 0; padding: 36px 0; border-top: 1px solid var(--line); }
@@ -592,16 +594,42 @@ h1, h2, h3, .site-name, .award-band :is(a, .band-item) strong { font-family: "No
 @media print { .sheet-core { grid-template-columns: repeat(3, 1fr) !important; } }
 @media (max-width: 760px) { .sheet-core { grid-template-columns: 1fr; } }
 
-/* Case page images: one lead image, the rest as thumbnails */
+/* Case page images: one large image, every image as a thumbnail */
 .gallery-lead .shot img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: var(--tint); border-radius: 12px; }
 .gallery-lead figcaption { font-size: 0.95rem; }
 /* A portrait page (a report abstract) keeps its shape so the text stays readable. */
 .gallery-lead .shot-tall img { width: auto; max-width: 100%; max-height: 760px; aspect-ratio: auto; margin: 0 auto; background: none; border: 1px solid var(--line); }
 .gallery-lead .shot-tall .shot-button { background: var(--tint); border-radius: 12px; padding: 16px 0; }
+/* With thumbnails below, the frame never changes size, so swapping images does not move the page. */
+.gallery-stage .shot-tall img { width: 100%; max-height: none; aspect-ratio: 16 / 9; background: var(--tint); }
+.gallery-stage .shot-tall .shot-button { padding: 0; }
+.gallery-stage .shot-button { cursor: zoom-in; }
+.gallery-lead + div .shot-button[aria-current] img { outline: 3px solid var(--accent); outline-offset: -3px; }
+.gallery-lead + div .shot:has([aria-current]) figcaption { color: var(--ink); }
+@media (max-width: 760px) { .gallery-stage figcaption { min-height: calc(2lh); } }
 .gallery-thumbs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 16px; }
 .gallery-thumbs .shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: var(--tint); border-radius: 8px; }
 .gallery-thumbs figcaption { font-size: 0.85rem; line-height: 1.45; }
 @media (max-width: 760px) { .gallery-thumbs { grid-template-columns: 1fr 1fr; } }
+/* More thumbnails than fit: one row that slides and loops, five across (two and a bit on a phone). */
+.thumb-loop { position: relative; min-width: 0; margin-top: 16px; }
+.thumb-row { display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.thumb-row::-webkit-scrollbar { display: none; }
+.thumb-row .shot { flex: 0 0 calc((100% - 48px) / 5); scroll-snap-align: start; }
+.thumb-row .shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: var(--tint); border-radius: 8px; }
+.thumb-row figcaption { font-size: 0.85rem; line-height: 1.45; }
+.thumb-row.is-dragging { scroll-snap-type: none; user-select: none; }
+.thumb-row.is-dragging, .thumb-row.is-dragging .shot-button { cursor: grabbing; }
+.thumb-loop > button { position: absolute; top: 32px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); }
+.thumb-loop > button:hover { border-color: var(--accent); color: var(--accent); }
+.thumb-prev { left: -22px; }
+.thumb-prev svg { transform: scaleX(-1); }
+.thumb-next { right: -22px; }
+@media (max-width: 760px) {
+  .thumb-row .shot { flex-basis: calc((100% - 24px) / 2.2); }
+  .thumb-prev { left: -10px; }
+  .thumb-next { right: -10px; }
+}
 
 /* Field size next to a result */
 .record-scale { display: block; color: var(--muted); font-size: 0.85rem; margin-top: 2px; }

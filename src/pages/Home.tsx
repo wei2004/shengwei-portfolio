@@ -1,4 +1,4 @@
-import { byId, competitionStats, experience, featuredWorks, highlights, homeRecord, isStatusLabel, isTopAward, profile, stats, upcoming } from "../data";
+import { byId, cardSrc, competitionStats, experience, featuredWorks, highlights, homeRecord, isStatusLabel, isTopAward, profile, stats, upcoming } from "../data";
 import type { Project } from "../data";
 import { ArrowIcon, FactIcon, InternalLink, WorkTitle } from "../components/Icons";
 
@@ -71,7 +71,7 @@ export function WorkCard({ project: p, eager, showRole = true }: { project: Proj
   return (
     <article>
       <div className="work-cover">
-        <img src={cover.src} alt="" width={cover.width} height={cover.height} loading={eager ? "eager" : "lazy"} decoding="async" />
+        <img src={cardSrc(cover)} alt="" width={cover.width} height={cover.height} loading={eager ? "eager" : "lazy"} decoding="async" />
       </div>
       <div className="work-text">
         <p className="work-event">{event}</p>
@@ -121,7 +121,7 @@ export function RecordTable() {
               <tr key={r.work + r.date} className={first ? "is-first" : undefined}>
                 <td>
                   <div className="record-work">
-                    {cover ? <img src={cover.src} alt="" width={cover.width} height={cover.height} loading="lazy" decoding="async" /> : <span className={"record-noimg" + (first ? " is-top" : "")} aria-hidden="true">{r.result}</span>}
+                    {cover ? <img src={cardSrc(cover)} alt="" width={cover.width} height={cover.height} loading="lazy" decoding="async" /> : <span className={"record-noimg" + (first ? " is-top" : "")} aria-hidden="true">{r.result}</span>}
                     <div>{r.href ? <a href={r.href}>{r.event}</a> : <strong>{r.event}</strong>}{r.host && <span>{r.host}</span>}<span className="record-entry">作品：{r.work}</span></div>
                   </div>
                 </td>

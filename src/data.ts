@@ -69,6 +69,9 @@ const img = (src: string, width: number, height: number, alt: string, caption: s
   src: "/images/work/" + src, width, height, alt, caption,
 });
 
+/** The small version of a cover, for cards and the record table. Made by scripts/make-card-images.py. */
+export const cardSrc = (cover: Figure) => cover.src.replace("/images/work/", "/images/cards/").replace(/\.\w+$/, ".webp");
+
 export const profile = {
   name: "洪聖崴",
   englishName: "HUNG SHENG WEI",

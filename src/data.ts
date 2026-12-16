@@ -337,7 +337,7 @@ export const projects: Project[] = [
     ],
     outcome: "團隊兩組作品都晉級決賽，獲創意組金獎與實作組潛力新星獎（團隊成果）。",
     scope: "Demo 是我製作的離線示範版本，沒有串接 API；簡報中的車載整合屬提案規劃。",
-    cover: img("cockpit/award.jpg", 1477, 1108, "AI 座艙 Hackathon 團隊持獎牌合照", "頒獎合照：創意組金獎"),
+    cover: img("cockpit/award.jpg", 1179, 877, "AI 座艙 Hackathon 團隊持獎牌合照", "頒獎合照：創意組金獎"),
     gallery: [
       img("cockpit/problem.jpg", 1600, 902, "簡報頁：明明坐在一起，卻各玩各的", "問題洞察：車內娛樂以個人觀看為主"),
       img("cockpit/three-steps.jpg", 1600, 902, "簡報頁：造物、立規則、接力三步驟", "解決方案：三步驟一起創造旅途故事"),

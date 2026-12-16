@@ -26,6 +26,13 @@ export function ExternalLink({ href, children, className = "text-link" }: { href
   );
 }
 
+/** Work titles such as「TapAble｜BUILDMODE」only break after the ｜, never inside a name. */
+export function WorkTitle({ children }: { children: string }) {
+  const parts = children.split("｜");
+  if (parts.length === 1) return <>{children}</>;
+  return <>{parts.map((t, i) => <span className="title-part" key={t}>{t + (i < parts.length - 1 ? "｜" : "")}</span>)}</>;
+}
+
 export function InternalLink({ href, children, className = "text-link" }: { href: string; children: React.ReactNode; className?: string }) {
   return (
     <a className={className} href={href}>

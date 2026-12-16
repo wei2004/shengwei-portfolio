@@ -2,7 +2,7 @@ import { useState } from "react";
 import { homeRecord, isStatusLabel, projects } from "../data";
 import type { Embed, Figure, Project } from "../data";
 import { Gallery, Shot } from "../components/Gallery";
-import { ExternalLink, RuleIcon } from "../components/Icons";
+import { ExternalLink, RuleIcon, WorkTitle } from "../components/Icons";
 
 const siblings: Partial<Record<Project["id"], Project["id"]>> = {
   "tapable-buildmode": "tapable-line",
@@ -93,7 +93,7 @@ export function CasePage({ project }: { project: Project }) {
             <div>
               <a className="back-link" href="/#work">回到作品</a>
               <p className="eyebrow">{project.kind}</p>
-              <h1>{project.title}</h1>
+              <h1><WorkTitle>{project.title}</WorkTitle></h1>
               <p className="case-tagline">{project.tagline}</p>
               <Actions files={project.files} links={project.links} />
             </div>
@@ -129,7 +129,7 @@ export function CasePage({ project }: { project: Project }) {
 
         <section className="case-section case-outcome" aria-labelledby="outcome-title">
           <h2 id="outcome-title">成果</h2>
-          <p className="case-outcome-awards">{project.awards.map(a => <strong key={a} className={isStatusLabel(a) ? "is-status" : undefined}>{a}</strong>)}</p>
+          <p className="case-outcome-awards">{project.outcomeLead ? <strong className="is-status">{project.outcomeLead}</strong> : project.awards.map(a => <strong key={a} className={isStatusLabel(a) ? "is-status" : undefined}>{a}</strong>)}</p>
           <p className="case-outcome-text">{project.outcome}</p>
           {project.scope && <p className="note">{project.scope}</p>}
         </section>

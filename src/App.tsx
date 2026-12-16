@@ -89,7 +89,7 @@ export default function App() {
       <Contact />
       <footer className="site-footer">
         <div className="wrap">
-          <span>© 2026 洪聖崴 HUNG SHENG WEI・更新於 2026 年 11 月</span>
+          <span>© 2026 洪聖崴 HUNG SHENG WEI・更新於 2026 年 12 月</span>
           <a href="#main">回到頂端</a>
         </div>
       </footer>

@@ -1,6 +1,6 @@
 import { byId, competitionStats, experience, featuredWorks, highlights, homeRecord, isStatusLabel, isTopAward, profile, stats, upcoming } from "../data";
 import type { Project } from "../data";
-import { FactIcon, InternalLink } from "../components/Icons";
+import { ArrowIcon, FactIcon, InternalLink, WorkTitle } from "../components/Icons";
 
 function Hero() {
   return (
@@ -70,16 +70,17 @@ export function WorkCard({ project: p, eager, showRole = true }: { project: Proj
   const event = p.category === "個人專案" || p.category === "研究專題" ? p.category : homeRecord.find(r => r.id === p.id)?.event ?? p.event;
   return (
     <article>
-      <a className="work-cover" href={"/projects/" + p.id} tabIndex={-1} aria-hidden="true">
+      <div className="work-cover">
         <img src={cover.src} alt="" width={cover.width} height={cover.height} loading={eager ? "eager" : "lazy"} decoding="async" />
-      </a>
-      <div>
+      </div>
+      <div className="work-text">
         <p className="work-event">{event}</p>
         <span className="work-awards">{awards.map(a => <span className={"award" + (isStatusLabel(a) ? " award-status" : "")} key={a}>{a}</span>)}</span>
-        <h3>{p.title}</h3>
-        <p>{p.tagline}</p>
+        {/* The title link covers the whole card. */}
+        <h3><a href={"/projects/" + p.id}><WorkTitle>{p.title}</WorkTitle></a></h3>
+        <p className="work-tagline">{p.tagline}</p>
         {showRole && <p className="work-role"><span>我負責</span>{p.roleTags.slice(0, 3).map(t => <em className="role-tag" key={t}>{t}</em>)}</p>}
-        <InternalLink href={"/projects/" + p.id}>看完整案例</InternalLink>
+        <span className="text-link" aria-hidden="true">看完整案例<ArrowIcon /></span>
       </div>
     </article>
   );

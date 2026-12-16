@@ -1,4 +1,4 @@
-import { aboutAbilities, certifications, resumeCertifications, experience, experienceHighlights, firmFlow, firmStats, otherTools, profile } from "../data";
+import { aboutAbilities, certifications, resumeCertifications, experience, experienceHeadlines, firmFlow, firmStats, otherTools, profile } from "../data";
 import { LifeTimeline } from "../components/Charts";
 import { InternalLink } from "../components/Icons";
 
@@ -9,18 +9,13 @@ const entryImages: Record<string, { src: string; alt: string; width: number; hei
 
 export function Entry({ title }: { title: string }) {
   const e = experience.find(item => item.title === title)!;
-  const h = experienceHighlights[title];
   const image = entryImages[title];
   return (
-    <article className="entry">
-      {image ? (
-        <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" />
-      ) : (
-        <div className="entry-tile"><strong>{h.value}</strong><span>{h.label}</span></div>
-      )}
+    <article className={"entry" + (image ? "" : " entry-plain")}>
+      {image && <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" />}
       <div>
         <p className="exp-period">{e.period}・{e.title}</p>
-        <h3>{h.headline}</h3>
+        <h3>{experienceHeadlines[title]}</h3>
         <ul>{e.points.map(pt => <li key={pt}>{pt}</li>)}</ul>
         {e.href && <InternalLink href={e.href}>{e.linkLabel ?? "看專題內容"}</InternalLink>}
       </div>
@@ -30,11 +25,10 @@ export function Entry({ title }: { title: string }) {
 
 export function Firm() {
   const e = experience.find(item => item.title === "國大會計師事務所")!;
-  const h = experienceHighlights[e.title];
   return (
     <div className="firm">
       <p className="exp-period">{e.period}・{e.title}・{e.role}</p>
-      <h3>{h.headline}</h3>
+      <h3>{experienceHeadlines[e.title]}</h3>
       <dl className="stat-row">
         {firmStats.map(s => <div key={s.label}><dd>{s.value}</dd><dt>{s.label}</dt></div>)}
       </dl>

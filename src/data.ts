@@ -39,6 +39,8 @@ export interface Project {
   /** A personal project, not a team entry; the page labels change to match. */
   solo?: boolean;
   awards: string[];
+  /** For work without an award: the concrete finding or result, shown large in the outcome section. */
+  outcomeLead?: string;
   roleTags: string[];
   summary: string;
   problem: string;
@@ -148,7 +150,8 @@ export const projects: Project[] = [
     event: "個人專案",
     date: "2026.10 起",
     solo: true,
-    awards: ["持續開發中"],
+    awards: ["已實際使用"],
+    outcomeLead: "從找職缺到追蹤進度，整套流程已經用在我自己的求職上。",
     roleTags: ["需求規劃", "流程設計", "AI 協作開發", "測試驗收"],
     summary: "這是我自己主導的專案。我定義要解決什麼、流程怎麼走、什麼情況不准往下走，再和 AI 協作做出來，並用真實職缺一路測到實際投遞。",
     problem: "履歷、作品集和應徵內容分散各處，每投一份都要重新核對、改稿、追蹤進度，也容易投錯版本或重複投遞。",
@@ -171,7 +174,7 @@ export const projects: Project[] = [
       "設計三條防呆規則，決定哪些事 AI 可以做、哪些一定要停下來由我判斷。",
       "用真實職缺測試驗收，回報問題並持續修改。",
     ],
-    outcome: "已跑通真實職缺搜尋、適配評估、客製應徵內容與投遞追蹤，並實際用在自己的求職上。專案持續開發中。",
+    outcome: "真實職缺搜尋、適配評估、客製應徵內容與投遞追蹤都已跑通，最後由我親自送出。使用中發現的問題會繼續修改。",
     scope: "程式由我規劃需求、與 AI 協作完成，目前僅供個人使用。因為求職平台規約限制自動化操作，工作台只搜尋與準備內容，不代為投遞。頁面中的公司與職缺皆為範例資料。",
     cover: img("agent/desk-cover.jpg", 1359, 963, "求職工作台畫面：左側工作空間，右側是職缺與準備動作；內容為範例資料", "工作台畫面（內容為範例資料）"),
     gallery: [
@@ -531,7 +534,8 @@ export const projects: Project[] = [
     event: "國立臺北科技大學經營管理系專題研究",
     date: "2026.06",
     team: "林亭汝、郭以樂、洪聖崴、劉芯妤",
-    awards: ["專題完成"],
+    awards: ["檢驗 12 條假設"],
+    outcomeLead: "逛得愉快和好口碑有關，方便實用和購買意圖有關。",
     roleTags: ["文獻探討", "評論蒐集與核對", "實地探訪", "口試簡報"],
     metrics: [{ value: "250 則", label: "有效 Google 評論" }, { value: "12 條", label: "研究假設" }],
     summary: "以 S-O-R 理論，探討誠品生活新店裕隆城的功利型與享樂型價值，如何透過心理舒適感與新奇體驗，影響口碑與購買意圖。指導教授：黃增隆教授。",
@@ -547,7 +551,7 @@ export const projects: Project[] = [
       "用現成爬蟲工具蒐集 Google 評論，參與資料整理與人工核對。",
       "參與多次實地探訪、研究構思、結果討論，以及口試簡報與問答。",
     ],
-    outcome: "2026 年 6 月完成專題。研究發現享樂型價值與心理舒適感、新奇體驗有顯著關係；並非所有假設都獲支持（H1、H12 未獲支持）。",
+    outcome: "逛起來愉快的感受（享樂型價值），也和心理舒適感、新奇體驗顯著相關，但和購買意圖的直接關係不顯著（H12 未獲支持）；方便實用（功利型價值）和心理舒適感的關係也不顯著（H1 未獲支持）。專題於 2026 年 6 月完成。",
     scope: "SPSS 統計與 AI 編碼主要由其他組員操作。研究呈現的是變項之間的關聯，不是因果；公開評論不能代表所有來訪者。",
     files: [{ label: "看完整專題報告", url: "/files/sor-report.pdf" }],
     cover: img("research/fieldwork.jpg", 1108, 1477, "誠品生活新店裕隆城實地探訪照片", "實地探訪：誠品生活新店裕隆城"),
@@ -564,7 +568,7 @@ export const byId = (id: ProjectId) => projects.find(p => p.id === id)!;
 
 /** First place; the cockpit event calls it 金獎. */
 /** Labels that describe a project's state rather than an award. */
-export const isStatusLabel = (label: string) => label === "持續開發中" || label === "專題完成";
+export const isStatusLabel = (label: string) => label === "已實際使用" || label === "檢驗 12 條假設";
 
 export const isTopAward = (award: string) => award.includes("第一名") || award.includes("金獎");
 
@@ -718,12 +722,12 @@ export const experience = [
   },
 ];
 
-/** The headline and figure for each experience on the About page. */
-export const experienceHighlights: Record<string, { value: string; label: string; headline: string }> = {
-  "國大會計師事務所": { value: "800+ 張", label: "每期三聯式發票", headline: "每期 800 張以上的發票，每一筆都要對得上。" },
-  "求職 Agent 工作台": { value: "3 條", label: "防呆規則", headline: "把重複的求職流程，做成自己的工作台。" },
-  "S-O-R 消費者行為專題": { value: "250 則", label: "有效 Google 評論", headline: "從評論看見，商場帶來的不只是購物。" },
-  "國科會計畫研究獎助生": { value: "3 年", label: "企業永續報告", headline: "替 AI 漂綠偵測，把研究資料準備好。" },
+/** The headline for each experience on the About and School pages. */
+export const experienceHeadlines: Record<string, string> = {
+  "國大會計師事務所": "每期 800 張以上的發票，每一筆都要對得上。",
+  "求職 Agent 工作台": "把重複的求職流程，做成自己的工作台。",
+  "S-O-R 消費者行為專題": "從評論看見，商場帶來的不只是購物。",
+  "國科會計畫研究獎助生": "替 AI 漂綠偵測，把研究資料準備好。",
 };
 
 export const firmStats: { value: string; label: string }[] = [

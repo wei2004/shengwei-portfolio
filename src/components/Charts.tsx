@@ -7,6 +7,16 @@ const month = (value: string) => {
   return Date.UTC(y, m - 1, d);
 };
 
+/** Points grouped by "yyyy.m", in their original order. */
+const byMonth = <T extends { date: string }>(points: T[]) => {
+  const groups = new Map<string, T[]>();
+  for (const p of points) {
+    const key = p.date.split(".").slice(0, 2).join(".");
+    groups.set(key, [...(groups.get(key) ?? []), p]);
+  }
+  return [...groups];
+};
+
 /** What ran side by side, from enrolment until now. */
 export function LifeTimeline() {
   const end = Date.now();
@@ -20,7 +30,7 @@ export function LifeTimeline() {
       </div>
       <ul>
         {timelineRows.map(row => (
-          <li key={row.label}>
+          <li key={row.label} className={row.points ? "has-stacks" : undefined}>
             <span className="gantt-label">{row.label}<small>{row.note}</small></span>
             <span className="gantt-track">
               {row.from && (() => {
@@ -28,24 +38,17 @@ export function LifeTimeline() {
                 const to = row.to ? at(month(row.to)) : 100;
                 return <i className="gantt-bar" style={{ left: from + "%", width: to - from + "%" }} title={row.label + "：" + row.from + "–" + (row.to ?? "現在")} />;
               })()}
-              {row.points?.map((p, i, all) => {
-                // Dots days apart would hide each other, so the earlier one steps left.
-                const next = all[i + 1];
-                const crowded = next && at(month(next.date)) - at(month(p.date)) < 1.5;
-                return (
-                  <i
-                    key={p.date + p.title}
-                    className={"gantt-dot" + (p.top ? " is-top" : "")}
-                    style={{ left: `calc(${at(month(p.date))}% - ${crowded ? 14 : 0}px)` }}
-                    title={p.date + " " + p.title}
-                  />
-                );
-              })}
+              {byMonth(row.points ?? []).map(([key, points]) => (
+                // Contests in the same month stack upwards from the line, so none hides another.
+                <span className="gantt-stack" key={key} style={{ left: at(month(key + ".15")) + "%" }}>
+                  {points.map(p => <i key={p.date + p.title} className={"gantt-dot" + (p.top ? " is-top" : "")} title={p.date + " " + p.title} />)}
+                </span>
+              ))}
             </span>
           </li>
         ))}
       </ul>
-      <figcaption>橘點是第一名或金獎。AI 企業創新實戰營是個人賽，其他都是團隊成果。</figcaption>
+      <figcaption>一點是一場比賽，同一個月的往上疊；橘點是第一名或金獎。AI 企業創新實戰營是個人賽，其他都是團隊成果。</figcaption>
     </figure>
   );
 }

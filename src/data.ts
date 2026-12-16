@@ -74,9 +74,8 @@ export const profile = {
   github: "https://github.com/wei2004",
   resumePdf: "/hung-sheng-wei-resume.pdf",
   portrait: img("profile/portrait.jpg", 866, 1154, "洪聖崴的證件照", ""),
+  /** Shown above the name on the home page, in the tab title and on the resume. */
   focus: "商業分析・消費者研究・AI 實作",
-  /** The small line above the name on the home page. The resume keeps `focus`. */
-  homeEyebrow: "商業分析 × AI 應用",
   statement: ["把商業模型算清楚，", "再用 AI 做成能用的原型。"],
   /** The home page opening. Leaves out counts: the band right below it shows them. */
   homeIntro:
@@ -174,8 +173,9 @@ export const projects: Project[] = [
     ],
     outcome: "已跑通真實職缺搜尋、適配評估、客製應徵內容與投遞追蹤，並實際用在自己的求職上。專案持續開發中。",
     scope: "程式由我規劃需求、與 AI 協作完成，目前僅供個人使用。因為求職平台規約限制自動化操作，工作台只搜尋與準備內容，不代為投遞。頁面中的公司與職缺皆為範例資料。",
-    cover: img("agent/job-desk.jpg", 1600, 659, "求職工作台畫面：左側工作空間，中間是職缺與準備動作，右側是目前進度；內容為範例資料", "工作台畫面（內容為範例資料）"),
+    cover: img("agent/desk-cover.jpg", 1359, 963, "求職工作台畫面：左側工作空間，右側是職缺與準備動作；內容為範例資料", "工作台畫面（內容為範例資料）"),
     gallery: [
+      img("agent/job-desk.jpg", 1588, 642, "求職工作台畫面：左側工作空間，中間是職缺與準備動作，右側是目前進度；內容為範例資料", "工作台畫面（內容為範例資料）"),
       img("agent/today-list.jpg", 1152, 540, "今日清單的職缺卡片：顯示適配分數、適配原因，以及開啟職缺、複製應徵訊息、查看內容、我投了、略過等按鈕；內容為範例資料", "今日清單：看適配原因，投完再按「我投了」"),
       img("agent/fit-evidence.jpg", 1120, 638, "應徵內容畫面：列出職缺要求對應的經歷，以及履歷沒有、需要本人確認的事項；內容為範例資料", "應徵內容：每項要求對回經歷，沒有的不寫"),
       img("agent/tracker.jpg", 1009, 316, "投遞追蹤畫面：一筆已投遞的職缺，顯示更新日期、狀態選單與「該追蹤了」提醒；內容為範例資料", "投遞追蹤：記錄狀態，久未更新會提醒追蹤"),
@@ -250,13 +250,14 @@ export const projects: Project[] = [
     ],
     outcome: "在約 150 人參加、每個命題約 50 份提案中，獲國泰健康管理命題第一名（個人成果）。國泰評審肯定方案能用上國泰既有的客戶、健檢資料與專業團隊，也提醒樣本還小，不能推估擴大後的營收。",
     scope: "提案中的營收、毛利與轉換率都是提案估算，人物與健檢數值是擬真資料；試驗一是在擬真資料上驗證規則，不是臨床驗證。問卷是活動當天的便利樣本（N=14）。參加人數與提案數是主辦估計。主辦同意公開提案與評審回饋。",
-    cover: img("cathay/cover.jpg", 1600, 900, "提案封面：紅字翻轉 90 天，讓下一份健檢報告少一個紅字", "提案封面"),
+    cover: img("cathay/cover-tall.jpg", 1600, 1134, "提案封面：紅字翻轉 90 天，讓下一份健檢報告少一個紅字", "提案封面"),
     gallery: [
       img("cathay/summary.jpg", 1600, 900, "提案摘要頁：ChatGPT 讓你知道怎麼做，Buddy 陪你 90 天真的做到；三方付費與關鍵發現", "摘要：三方付費，看到紅字的當下啟動（金額為提案估算）"),
       img("cathay/problem.jpg", 1600, 900, "現況分析頁：紅字出現後，沒有人陪你走到下一次回檢", "問題：知道怎麼做，跟真的做到是兩回事"),
       img("cathay/flow.jpg", 1600, 900, "技術方案頁：從預約健檢、報告紅字、加購入口、12 週任務到回檢的循環", "流程：一條循環、三筆收入"),
       img("cathay/prototype.jpg", 1600, 900, "成品畫面頁：報告頁加購入口、LINE 陪跑對話、安全紅線轉介三張 Demo 截圖", "我做的原型：報告頁入口、陪跑對話、安全紅線"),
       img("cathay/trials.jpg", 1600, 900, "試驗頁：雙層架構 11/11 攔下該就醫案例、只用 LLM 0/11，以及付費意願問卷結果", "試驗：雙層架構 11/11，只用 LLM 0/11（擬真資料）"),
+      img("cathay/certificate.jpg", 1600, 1132, "AI 企業創新實戰營 2026 第一名獎狀，得獎人洪聖崴", "第一名獎狀"),
     ],
     links: [{ label: "在新分頁開啟 Demo", url: "https://buddy-c21-demo.vercel.app" }],
     files: [{ label: "看完整提案", url: "/files/cathay-proposal.pdf" }],
@@ -440,7 +441,7 @@ export const projects: Project[] = [
       img("buildmode/phone-connected.jpg", 390, 844, "TapAble Demo：NFC 感應後確認校園文件自助服務機", "Demo：確認機台（NFC 為模擬）"),
       img("buildmode/stage-completed.jpg", 1280, 800, "TapAble Demo：文件已印出的完成畫面", "Demo：流程完成畫面"),
     ],
-    links: [{ label: "看評選影片", url: "https://youtu.be/AtMjXhrwr38" }, { label: "團隊原始碼", url: "https://github.com/a96020183/tapable_sep" }],
+    links: [{ label: "看評選影片", url: "https://youtu.be/AtMjXhrwr38" }],
     embeds: [
       { kind: "demo", title: "TapAble 團隊 Demo", url: "https://a96020183.github.io/tapable-demo/start/" },
     ],
@@ -477,6 +478,7 @@ export const projects: Project[] = [
       img("line/dining-business.jpg", 1600, 900, "TapAble 簡報：從原型走向餐飲場域的商業模式", "商業模式：從原型走向第一個餐飲場域"),
       img("line/dining-prototype.jpg", 1600, 900, "TapAble 簡報：餐飲點餐原型的完成與模擬項目", "原型範圍：哪些完成、哪些是模擬"),
       img("line/line-integration.jpg", 1600, 900, "TapAble 簡報：為什麼選 LINE 而不是獨立 App", "為什麼是 LINE：降低使用者的下載門檻"),
+      img("line/certificate.jpg", 1400, 1981, "2026 LINE × AI 創新創業競賽季軍獎狀，得獎人含洪聖崴", "第三名獎狀（季軍）"),
     ],
   },
   {
@@ -577,11 +579,11 @@ export const featuredWorks = (limit = 6) => allWorks.filter(p => p.featured).sli
 /** An award row. `id` and `href` are left out when the award has no case page yet; then `category` is required. */
 export interface RecordRow { id?: ProjectId; category?: Category; date: string; event: string; host?: string; work: string; result: string; scale?: string; role: string; href?: string; cover?: Figure; /** An individual entry, not a team one. */ solo?: boolean }
 
-const hsinchu: RecordRow = { category: "商業競賽", date: "2026.11.20", event: "青春靚點子全國學生創業挑戰賽", host: "新竹縣政府 × 數位時代", work: "TapAble", result: "季軍", role: "簡報製作、評審 QA" };
+const hsinchu: RecordRow = { category: "商業競賽", date: "2026.11.20", event: "青春靚點子全國學生創業挑戰賽", host: "新竹縣政府 × 數位時代", work: "TapAble", result: "季軍", role: "簡報製作、評審 QA", cover: img("record/youth.jpg", 640, 400, "青春靚點子頒獎合照", "") };
 const cathay: RecordRow = { id: "cathay", date: "2026.11.22", event: "AI 企業創新實戰營 2026", host: "國泰健康管理命題", work: "紅字翻轉 90 天", result: "第一名", scale: "約 150 人・每個命題約 50 份提案", role: "個人賽：問題定義、商業模式、Demo 與試驗、提案撰寫", href: "/projects/cathay", solo: true };
 const nice: RecordRow = { id: "nice", date: "2026.11.27", event: "嘉大業大 耐斯品牌創意行銷競賽", host: "國立嘉義大學管理學院 × 耐斯企業", work: "嘶～閣洗一擺", result: "特優（第一名）", role: "影片製作、提案與簡報修改、評審 QA", href: "/projects/nice" };
 const convenience: RecordRow = { category: "商業競賽", date: "2026.11.27", event: "全國智慧商務創新創業競賽", host: "德明財經科技大學流通管理系", work: "共融友善未來便利商店設計", result: "第一名", role: "提案優化" };
-const nasa: RecordRow = { category: "AI 黑客松", date: "2026.11.15", event: "NASA Space Apps Challenge 2026", host: "臺中城市賽", work: "Still Answering", result: "金獎", role: "提案優化、Demo 修改、影片修改" };
+const nasa: RecordRow = { category: "AI 黑客松", date: "2026.11.15", event: "NASA Space Apps Challenge 2026", host: "臺中城市賽", work: "Still Answering", result: "金獎", role: "提案優化、Demo 修改、影片修改", cover: img("record/nasa.jpg", 640, 400, "Still Answering 封面", "") };
 
 /** The home page record table, the full list of awards: one row per award, so an event with two works takes two rows. */
 export const homeRecord: RecordRow[] = [
@@ -592,7 +594,7 @@ export const homeRecord: RecordRow[] = [
   hsinchu,
   nasa,
   { id: "cockpit", date: "2026.10.20", event: "AI 座艙感知與視覺化 Hackathon", host: "資策會數轉院 × 友達智慧移動 × 4SA 聯盟", work: "共創世界窗", result: "創意組金獎", role: "離線 Demo 製作、簡報支援、評審 QA", href: "/projects/cockpit" },
-  { id: "cockpit", date: "2026.10.20", event: "AI 座艙感知與視覺化 Hackathon", host: "資策會數轉院 × 友達智慧移動 × 4SA 聯盟", work: "警示找眼睛", result: "實作組潛力新星獎", role: "Demo 實測與修改、修改決賽簡報、拍攝作品影片、評審 QA", href: "/projects/cockpit#companion", cover: byId("cockpit").companion!.gallery[0] },
+  { id: "cockpit", date: "2026.10.20", event: "AI 座艙感知與視覺化 Hackathon", host: "資策會數轉院 × 友達智慧移動 × 4SA 聯盟", work: "警示找眼睛", result: "實作組潛力新星獎", role: "Demo 實測與修改、修改決賽簡報、拍攝作品影片、評審 QA", href: "/projects/cockpit#companion", cover: img("record/alert.jpg", 640, 400, "警示找眼睛簡報封面", "") },
   { id: "tapable-line", date: "2026.10.16", event: "LINE AI 創新創業競賽", work: "TapAble", result: "第三名", role: "簡報優化、影片拍攝、評審 QA", href: "/projects/tapable-line" },
   { id: "tapable-buildmode", date: "2026.09.04–06", event: "BUILDMODE 2026 Hackathon", host: "台灣未來祭 OnboardFUTUREMODE", work: "TapAble", result: "第二名", scale: "160 隊", role: "產品測試、修改建議、Demo 準備", href: "/projects/tapable-buildmode" },
   { id: "brand", date: "2026.05.29", event: "AI 賦能∞品牌煉金術競賽", host: "檜山坊企業命題", work: "消波檜｜檜山坊", result: "第一名", scale: "13 校 70 組・決賽 12 組", role: "門市觀察、經濟模型整理、簡報優化、評審 QA", href: "/projects/brand" },

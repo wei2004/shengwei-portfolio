@@ -4,7 +4,7 @@ import { InternalLink } from "../components/Icons";
 
 const entryImages: Record<string, { src: string; alt: string; width: number; height: number }> = {
   "S-O-R 消費者行為專題": { src: "/images/work/research/fieldwork.jpg", alt: "誠品生活新店裕隆城實地探訪", width: 1108, height: 1477 },
-  "求職 Agent 工作台": { src: "/images/work/agent/job-desk.jpg", alt: "求職工作台畫面", width: 1600, height: 659 },
+  "求職 Agent 工作台": { src: "/images/work/agent/job-desk.jpg", alt: "求職工作台畫面", width: 1588, height: 642 },
 };
 
 export function Entry({ title }: { title: string }) {

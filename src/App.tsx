@@ -53,7 +53,7 @@ export default function App() {
   }, []);
 
   // Set during render, not in an effect, so a project page never shows the home title first.
-  const titles: Record<string, string> = { "/": "商業分析 × AI 應用", "/about": "經歷", "/school": "學校與研究", "/resume": "履歷", "/work": "全部作品" };
+  const titles: Record<string, string> = { "/": profile.focus, "/about": "經歷", "/school": "學校與研究", "/resume": "履歷", "/work": "全部作品" };
   document.title = "洪聖崴｜" + (project?.title ?? titles[path] ?? "找不到頁面");
 
   let page;

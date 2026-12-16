@@ -7,7 +7,7 @@ function Hero() {
     <section className="hero" aria-labelledby="hero-title">
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <p className="eyebrow">{profile.homeEyebrow}</p>
+          <p className="eyebrow">{profile.focus}</p>
           <h1 id="hero-title">{profile.name}<span>{profile.englishName}</span></h1>
           <p className="hero-statement">{profile.statement.map(s => <span key={s}>{s}</span>)}</p>
           <p className="hero-intro">{profile.homeIntro}</p>
@@ -21,7 +21,7 @@ function Hero() {
           <dl>
             <div><dt><FactIcon kind="school" />就讀</dt><dd>北科經營管理系大四</dd></div>
             <div><dt><FactIcon kind="work" />工作</dt><dd>國大會計師事務所工讀與實習</dd></div>
-            <div><dt><FactIcon kind="aim" />方向</dt><dd>商業分析、AI 應用</dd></div>
+            <div><dt><FactIcon kind="aim" />方向</dt><dd>商業分析、消費者研究、AI 實作</dd></div>
             <div><dt><FactIcon kind="law" />學程</dt><dd>科技法律學程（修習中）</dd></div>
           </dl>
         </aside>
@@ -120,7 +120,7 @@ export function RecordTable() {
               <tr key={r.work + r.date} className={first ? "is-first" : undefined}>
                 <td>
                   <div className="record-work">
-                    {cover ? <img src={cover.src} alt="" width={cover.width} height={cover.height} loading="lazy" decoding="async" /> : <i className="record-noimg" aria-hidden="true" />}
+                    {cover ? <img src={cover.src} alt="" width={cover.width} height={cover.height} loading="lazy" decoding="async" /> : <span className={"record-noimg" + (first ? " is-top" : "")} aria-hidden="true">{r.result}</span>}
                     <div>{r.href ? <a href={r.href}>{r.event}</a> : <strong>{r.event}</strong>}{r.host && <span>{r.host}</span>}<span className="record-entry">作品：{r.work}</span></div>
                   </div>
                 </td>

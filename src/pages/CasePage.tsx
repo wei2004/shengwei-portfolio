@@ -134,17 +134,24 @@ export function CasePage({ project }: { project: Project }) {
           {project.scope && <p className="note">{project.scope}</p>}
         </section>
 
-        <section className="case-section" aria-labelledby="problem-title">
-          <h2 id="problem-title">問題</h2>
-          <p>{project.problem}</p>
-        </section>
-
         {project.embeds && (
           <section className="case-section" aria-labelledby="embed-title">
             <h2 id="embed-title">實際看作品</h2>
             <Embeds items={project.embeds} />
           </section>
         )}
+
+        {project.gallery.length > 0 && !project.gallery.every(f => project.flow?.some(s => s.shot && f.src.endsWith("/" + s.shot))) && (
+          <section className="case-section" aria-labelledby="gallery-title">
+            <h2 id="gallery-title">作品畫面</h2>
+            <div><Gallery figures={project.gallery} /></div>
+          </section>
+        )}
+
+        <section className="case-section" aria-labelledby="problem-title">
+          <h2 id="problem-title">問題</h2>
+          <p>{project.problem}</p>
+        </section>
 
         <section className="case-section" aria-labelledby="approach-title">
           <h2 id="approach-title">{project.solo ? "我的做法" : "團隊的做法"}</h2>
@@ -183,13 +190,6 @@ export function CasePage({ project }: { project: Project }) {
             </ol>
           )}
         </section>
-
-        {project.gallery.length > 0 && !project.gallery.every(f => project.flow?.some(s => s.shot && f.src.endsWith("/" + s.shot))) && (
-          <section className="case-section" aria-labelledby="gallery-title">
-            <h2 id="gallery-title">作品畫面</h2>
-            <div><Gallery figures={project.gallery} /></div>
-          </section>
-        )}
 
         {project.companion && (
           <section className="case-section companion" id="companion" aria-labelledby="companion-title">

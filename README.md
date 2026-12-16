@@ -1,6 +1,5 @@
 # 洪聖崴｜作品集
 
-[![洪聖崴作品集：商業分析・消費者研究・AI 實作](https://shengwei-portfolio.vercel.app)
 
 **網站：<https://shengwei-portfolio.vercel.app>**
 
